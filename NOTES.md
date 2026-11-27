@@ -34,20 +34,6 @@ through all frames, with "distance" = how different two frames look.
   are not much closer than frames 100 apart, so pairwise distance can't tell them
   apart. It is an unrealistic stress test, but shows the limit.
 
-## Where it still goes wrong
-
-- **Direction** is the weakest part. Only the fade heuristic exists, so ~50% of videos
-  without a fade may come out reversed.
-- **Static or near-static stretches**: frames are almost identical, so their order inside
-  the stretch is basically random.
-- **Looping or back-and-forth motion** (pendulum, ping-pong): the same picture appears
-  at several times, so the path can jump between them.
-- **Scene cuts**: the path can enter a scene from the wrong end, or interleave similar scenes.
-- **Fast motion**: neighbours can be less similar than frames that are further apart.
-- **Downscaling** loses tiny details (small text, thin lines) that might help.
-- Distance matrix is O(n^2) in memory and time; very long videos (several thousand
-  frames) would need a nearest-neighbour index and a cheaper local search.
-
 ## Ideas for next steps
 
 - Optical-flow / motion-consistency cost (third-order: frame i-1, i, i+1 should move
